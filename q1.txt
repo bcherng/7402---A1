@@ -1,0 +1,106 @@
+TASK 1: NUMBER THEORY PRACTICE QUESTIONS AND PROBLEMS [50 MARKS]
+1. Given a = -12 and n = 7. Derive an equation that relates both integers using the division algorithm [5]
+    -12 = 7 * q + r
+    q = floor(-12/7) = -2
+    -12 = 7 * -2 + r = -14 + r -> r = 2
+     
+
+2. Use the Euclidean algorithm to determine GCD (24140, 16762) [5]
+    24140 / 16762 = 1*16762 + 7378
+    16762 / 7378 = 2*7378 + 2006
+    7378 / 2006 = 3*2006 + 1360
+    2006 / 1360 = 1*1360 + 646
+    1360 / 646 = 2*646 + 68
+    646 / 68 = 9*68 + 34
+    68 / 34 = 2*34 + 0
+
+    GCD is therefore 34
+
+3. Find two integers x and x′ that satisfies the equation 5x ≡ 4 (mod 3) [5]
+• Note that 5x – 4 = 3k (the properties of congruencies)
+    5x ≡ 4 mod 3
+    gcd(5,3) = 1 so there's a unqiue solution modulo 3
+    simplify the congruence:
+    5 mod 3 = 2
+    4 mod 3 = 1
+    2x ≡ 1 mod 3
+
+    brute force the mod mult inverse:
+    2*1 = 2 !≡ 1 mod 3
+    2*2 = 4 ≡ 1 mod 3
+
+    multiply both sides by mod mult inverse:
+    2*2x ≡ 2*1 mod 3
+    4x ≡ 2 mod 3
+
+    simplify the congruence:
+    4 mod 3 = 1
+    2 mod 3 = 2
+    x ≡ 2 mod 3
+    solution is therefore x = 2+3k for any integer k
+    pick k to be 0 and 1
+    we get x = 2+0 and x' = 2+3
+
+
+4. Use the extend Euclidean algorithm to find the modular multiplicative inverse of 1234 mod 4321[10]
+    4321 = 3*1234 + 619
+    1234 = 1*619 + 615
+    619 = 1*615 + 4
+    615 = 153*4 + 3
+    4 = 1*3 + 1
+    3 = 3*1 + 0
+    gcd(4321, 1234) = 1
+
+    now back substitute:
+    1 = 4 - 1*3
+    3 = 615 - 153*4
+    1 = 4 - 1*(615 - 153*4) = 4 - 615 + 153*4 = 154*4 - 615
+    4 = 619 - 1*615
+    1 = 154*(619 - 615) - 615 = 154*619 - 154*615 - 615 = 154*619 - 155*615
+    615 = 1234 - 1*619
+    1 = 154*619 - 155*(1234-619) = 154*619 - 155*1234 + 155*619 = 309*619 - 155*1234
+    619 = 4321 -3*1234
+    1 = 309*(4321 - 3*1234) - 155*1234 = 309*4321 - 927*1234 - 155*1234 = 309*4321 - 1082*1234
+    1 = (-1082)*1234 +  309*4321
+
+    so -1082 is a negative modular inverse, to get positive add 4321:
+    -1082 + 4321 = 3239
+
+    double checking:
+    3239*1234 mod 4321 = 1
+
+
+5. Using Fermat’s theorem find 3^201 mod 11 [5]
+    Fermat's Theorem states that if p is prime and a is a positive integer not divisible by p, then
+    a^(p-1) ≡ 1 mod p
+    11 is prime, so choose as p
+    gcd(3,11) = 1
+
+    therefore 3^(11-1) = 3^10 ≡ 1 mod 11
+
+    express 3^201 as a multiple of 3^10:
+    3^201 = 3^(10*20+1) = 3^10^20*3
+
+    using 3^10 ≡ 1 mod 11, 3^10^20 ≡ 1^20 ≡ 1 mod 11
+    3^201 = 3^10^20 * 3 ≡ 1 * 3 = 3 mod 11
+
+6. Use Euler’s Theorem to find a number a between 0 and 9 such that a is congruent to 7^1000 mod 10 [5]
+    Euler's Thereom states that for every a and n that are relatively prime: a^tot(n) ≡ 1 mod n
+    gcd(7, 10) = 1
+    tot(10) = tot(2) * tot(5) = 1 * 4 = 4
+    so Euler's Theorem gives us 7^tot(10) = 7^4 ≡ 1 mod 10
+
+    express 7^1000 as a multiple of 7^4:
+    1000 = 4 * 250
+
+    therefore 7^1000 = 7^(4*250) ≡ 1^250 = 1 mod 10
+
+    a is therefore 1
+
+7. The Miller-Rabin test can determine if a number is not prime but cannot determine if a number is
+prime. How can such an algorithm be used to test for primality? [5]
+    Testing for primality is an expensive process, hence why it's used for cryptology. Each pass of Miller-Rabin
+    is light-weight yet can check with ~75% confidence that a number is not composite, so by running multiple 
+    passes we can say with relative confidence a number is or isn't composite (and therefore possibly prime or not),
+    so if a relatively high amount of passes are ran we can effectively declare a number prime without using 
+    expensive operations (Deterministic ones such as ECPP and AKS).
