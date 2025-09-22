@@ -25,10 +25,16 @@ $ sudo apt-get install python3.8
 
 
 To run q2.py: 
-run $ python q2.py
+run 
+
+$ python q2.py
+
 then follow the prompt to input values
 
 To run q3.py:
-run $ python q3.py
+run 
+
+$ python q3.py
+
 then follow the prompt to input keyword and text
 
