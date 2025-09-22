@@ -1,7 +1,8 @@
 
 # 7402 - A1
 
-Python is used to run the assignment code, to install python:
+Python is used to run the assignment code
+
 To see which version of Python 3 you have installed, open a command prompt and run
 
 $ python3 --version
